@@ -73,4 +73,4 @@ Makes the content upper case.
 
 ### `<reverse>{slot}</reverse>`
 Mirrors the slot char by char.
-`<reverse>Hello wor<red>ld!</red></reverse>` becomes the parsed version of `<red>!ld</red>row olleH`
+`<reverse>Hello wor<red>ld!</red></reverse>` becomes the parsed version of `<red>!dl</red>row olleH`
