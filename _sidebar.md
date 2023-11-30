@@ -5,6 +5,7 @@
   - [Using Placeholders](https://github.com/CubBossa/Translations/wiki/Placeholders)
   - [Send or Use Messages](https://github.com/CubBossa/Translations/wiki/Send-or-Use-Messages)
   - [Legacy Format Support](https://github.com/CubBossa/Translations/wiki/Legacy-Format-Support)
+  - [Per Player Locale](https://github.com/CubBossa/Translations/wiki/Per-Player-Locale)
 - [Styles](https://github.com/CubBossa/Translations/wiki/Styles)
 - Storages
   - [Creating a Custom Storage](https://github.com/CubBossa/Translations/wiki/Creating-a--Custom-Storage)
