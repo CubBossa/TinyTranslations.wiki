@@ -31,7 +31,7 @@ Messages are formatted with placeholders by calling the `#formatted(TagResolver.
 TagResolvers are the way to resolve Tags within a MiniMessage text, for more information, take a look at the [Adventure wiki](https://docs.advntr.dev/minimessage/dynamic-replacements.html).
 
 More examples:
-```
+```Java
 MSG.formatted(
     // Replace placeholder with formatted component 
     Placeholder.component("display_name", player.getDisplayname),
@@ -44,12 +44,7 @@ MSG.formatted(
     // Render date <date:'yyyy-MM-dd HH:mm:ss'> as 2021-12-09 11:20:10
     Formatter.date("first_login", player.getFirstJoin())
 );
-
-
-
-
-
 ```
 
-
-
+Have a more detailed look at TagResolvers and the way tags are being rendered if you want to boost performance of your application. For example, if you want to add a specific element as placeholder that takes quite long to prepare or render, you would only want to render it if the placeholder is really used by administrators.
+You would do this by implementing a custom TagResolver instance instead of using the Placeholder class.
