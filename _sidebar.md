@@ -1,5 +1,5 @@
-- Overview
-- Setup
+- [Overview](#Home)
+- [Setup](#Setup)
 - Messages
   - Overview
   - Message Storage Types
