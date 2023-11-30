@@ -51,26 +51,26 @@ You would do this by implementing a custom TagResolver instance instead of using
 
 ## Introduced Default Resolvers
 
-### <msg:[namespace]:[key]/>
+### `<msg:[namespace]:[key]/>`
 This resolver resolves any message by namespace and key. Namespace is optional. See [messages section](https://github.com/CubBossa/Translations/wiki/Messages) for a detailled explanation.
 
-### <[style]>{slot}<[style]/>
+### `<[style]>{slot}<[style]/>`
 Any style that has been registered through style storages
 
-### <repeat:[count]>{slot}</repeat>
+### `<repeat:[count]>{slot}</repeat>`
 Repeats the slot given amount of times.
 
-### <shorten:[length]>{slot}</shorten>
+### `<shorten:[length]>{slot}</shorten>`
 Shortens the slot to the given length of characters and appends "...".
 `<shorten:4>Hello world!</shorten>` will become `Hell...`
 
-### <lower>{slot}</lower>
+### `<lower>{slot}</lower>`
 Makes the content lower case.
 `<lower><msg:prefix></lower>` will render the prefix in lower case without retyping it.
 
-### <upper>{slot}</upper>
+### `<upper>{slot}</upper>`
 Makes the content upper case.
 
-### <reverse>{slot}</reverse>
+### `<reverse>{slot}</reverse>`
 Mirrors the slot char by char.
 `<reverse>Hello wor<red>ld!</red></reverse>` becomes the parsed version of `<red>!ld</red>row olleH`
