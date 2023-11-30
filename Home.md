@@ -27,3 +27,8 @@ text-light="<white>"
 text="<gray>"
 text-dark="<dark-gray>"
 ```
+
+The framework turns each entry of the according locale files into Message objects. A Message implements the [ComponentLike](https://jd.advntr.dev/api/4.5.1/net/kyori/adventure/text/ComponentLike.html) class and can therefore be used as simple Component. To resolve a message into a Component, it MUST be registered at a Translation instance, which is responsible for resolving all tags and placeholders.
+
+Translations can be used as runtime only, but in most cases, you might want to combine a Translations instance with a Message storage of any type.
+Message storages load localized messages from files (properties, yml, sql, crowdin, ...) and provide them in the proper context.
