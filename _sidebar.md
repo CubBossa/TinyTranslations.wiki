@@ -1,10 +1,12 @@
-- [Overview](#Home)
-- [Setup](#Setup)
+- [Overview](https://github.com/CubBossa/Translations/wiki)
+- [Setup](https://github.com/CubBossa/Translations/wiki/Setup)
 - Messages
-  - Overview
-  - Message Storage Types
-  - Send or Use Messages
-  - Legacy Format Support
-- Styles
-  - Overview
-  - Style Storage Types
+  - [Overview](https://github.com/CubBossa/Translations/wiki/Messages)
+  - [Send or Use Messages](https://github.com/CubBossa/Translations/wiki/Send-or-Use-Messages)
+  - [Legacy Format Support](https://github.com/CubBossa/Translations/wiki/Legacy-Format-Support)
+- [Styles](https://github.com/CubBossa/Translations/wiki/Styles)
+- Storages
+  - [Creating a Custom Storage](https://github.com/CubBossa/Translations/wiki/Creating-a--Custom-Storage)
+  - [YAML](https://github.com/CubBossa/Translations/wiki/Yaml-Storage)
+  - [Properties](https://github.com/CubBossa/Translations/wiki/Properties-Storage)
+  - SQL (not yet)
