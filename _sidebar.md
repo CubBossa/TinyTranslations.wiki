@@ -1,5 +1,5 @@
 - [Overview](https://github.com/CubBossa/Translations/wiki)
-- [Setup](https://github.com/CubBossa/Translations/wiki/Setup)
+- [Setup](https://github.com/CubBossa/Translations#setup)
 - Messages
   - [Overview](https://github.com/CubBossa/Translations/wiki/Messages)
   - [Send or Use Messages](https://github.com/CubBossa/Translations/wiki/Send-or-Use-Messages)
