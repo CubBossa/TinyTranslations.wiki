@@ -9,13 +9,13 @@ player.sendMessage(MY_MESSAGE.formatted(myPlaceholders));
 If you use SpigotMC, you have to write the `sendMessage` method yourself. For this and for some other contexts, the following preparation must be done:
 
 ```Java
-AudienceProvider audiences = null;
+AudienceProvider audienceProvider= null;
 
 // on enable:
-audiences = BukkitAudiences.create(plugin);
+audienceProvider= BukkitAudiences.create(plugin);
 
 // on disable:
-audiences.close();
+audienceProvider.close();
 ```
 
 ## Chat Message
