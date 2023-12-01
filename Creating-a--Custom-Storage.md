@@ -36,3 +36,34 @@ translations.setMessageStorage(new MyCustomMessageStorage());
 Voilà, `translations.loadLocales()` and `translations.saveLocale(...)` now use your custom storage.
 
 ## Style Storage
+
+StyleStorages work similar to MessageStorages. The only difference is the use of the newly introduced Type `MessageStyle`
+```Java
+/**
+ * Stores {@link Style}s in a Map format, where the key represents a MiniMessage tag and the value the according style
+ * that the tag will render.
+ */
+public interface StyleStorage {
+
+    /**
+     * Writes a map of styles into the storage.
+     * Values that are already part of the storage must not be removed or modified.
+     * Only non-existing values of the input map will therefore be added to this storage.
+     *
+     * @param styles A map of styles with their tag as key.
+     */
+    void writeStyles(Map<String, MessageStyle> styles);
+
+    /**
+     * Loads a map of styles with their MiniMessage tag as key.
+     * @return The loaded map.
+     */
+    Map<String, MessageStyle> loadStyles();
+}
+```
+
+A MessageStyle is a wrapper for a styles key, TagResolver and String representation.
+The key serves as MiniMessage tag, the TagResolver specifies the way the style is being applied and the String representation is the styles serialized version.
+Only MessageStyles with a String representation can be stored into a StyleStorage. If plugin developers register styles without string representation, they will not be serialized.
+
+To turn style strings into MessageStyle objects, you might want to use the `StyleDeserializerImpl` implementation of `StyleDeserializer`.
