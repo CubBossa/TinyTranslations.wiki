@@ -6,6 +6,7 @@ By default, YML and properties files are supported. It is possible though to imp
 To provide a custom MessageStorage, first, implement the following interface.
 
 ```Java
+public interface MessageStorage {
     /**
      * Reads and returns a whole message storage.
      * The operation does not affect the dictionary of any message instance.
@@ -26,6 +27,7 @@ To provide a custom MessageStorage, first, implement the following interface.
      * @return A collection of Messages that were successfully written into storage.
      */
     Collection<Message> writeMessages(Collection<Message> messages, Locale locale);
+}
 ```
 Then apply an instance to a Translations:
 ```Java
