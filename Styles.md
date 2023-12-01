@@ -42,3 +42,9 @@ it will take the style, replace the `{slot}` with the content between `<a>` and 
 result=<red>:)</red><green>Hello world!</green><yellow>Hello world!</yellow>
 ```
 
+## Inheritance
+
+Since Translations follow a tree structure, styles do inherit to child Translations.
+Every style of the global Translations will be available for every other Translations, while plugin XY will only inherit its styles to its child Translations.
+On name collisions, the child style will be preferred.
+
