@@ -64,6 +64,17 @@ Repeats the slot given amount of times.
 Shortens the slot to the given length of characters and appends "...".
 `<shorten:4>Hello world!</shorten>` will become `Hell...`
 
+### `<shorturl:[a]:[b]>{slot}</shorturl>`
+Shortens an url of format
+```regex
+(https?://)?[^/]/(.+)
+```
+Where the "tail" is everything that comes after the domain.
+`a` describes how many characters of the tail start should be visible, with default of 3
+and `b` describes how many end characters of the tail should be visible, again default 3.
+so `<shorturl>https://github.com/KyoriPowered/adventure</shorturl>`
+will have a tail of `KyoriPowered/adventure` that is being reduced to `Kyo...ure` when a=3 and b=3.
+
 ### `<lower>{slot}</lower>`
 Makes the content lower case.
 `<lower><msg:prefix></lower>` will render the prefix in lower case without retyping it.
