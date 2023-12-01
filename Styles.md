@@ -10,7 +10,7 @@ cmd="<white><i><hover:show_text:Click to run><click:run_cmd:{slot}>{slot}</click
 ```
 The given styles storage provides three different styles that can be used within all messages of the Translations.
 ```properties
-errors.no_perm=<c-negative>You don't have permission!</c-negative>
+errors.no_perm="<c-negative>You don't have permission!</c-negative>"
 # Here we create a list of commands without declaring at all what it will look like. We just claim that /creative is a command and a list element
 # It will read the styles from the dictionary and give it the according look
 cmd_help.list="<list-el><cmd>/creative</cmd></list-el><list-el><cmd>/survival</cmd></list-el>"
@@ -37,7 +37,7 @@ and message
 b=<a>Hello world!</a>
 ```
 it will take the style, replace the `{slot}` with the content between `<a>` and `</a>` ("Hello world!"), producing:
-```
+```properties
 # The following result will be parsed by minimessage
 result=<red>:)</red><green>Hello world!</green><yellow>Hello world!</yellow>
 ```
