@@ -20,7 +20,7 @@ and set it to `UTF-8`
 
 ## Styles Storage
 Similar to the PropertiesMessageStorage, you can create an instance of the `de.cubbossa.translations.persistent.PropertiesStyleStorage`.
-```
+```Java
 // specify a file this time. It must not exist
 translations.setStyleStorage(new PropertiesStyleStorage(new File(plugin.getDataFolder(), "/test/styles.properties")));
 ```
