@@ -1,0 +1,76 @@
+This page explains how to use placeholders to render a list of objects.
+
+## Simple Case: An existing list
+
+Often, you simply want to render a list of elements (Strings, bools, ints, ..) in a clean way.
+To do so with the Translations Framework, use the following code (example with a boolean list)
+```Java
+// Create a message that includes header and footer
+Message ELEMENT_LIST = translations.messageBuilder("demo.list.header").withDefault("Header\n<elements>\nFooter").build();
+// Create a message that represents one single element of the list
+Message ELEMENT_LIST_ENTRY = translations.messageBuilder("demo.list.entry").withDefault("<element:'<green>true</green>':'<red>false</red>'/>").build();
+
+ComponentLike sendStateList(List<Boolean> elements) {
+    return ELEMENT_LIST.insertList(
+            "elements", // <- they key that should be replaced with the list of elements. We used it in ELEMENT_LIST,
+            elements, // <- pass the actual list
+            element -> ELEMENT_LIST_ENTRY.insertBool("element", element) // <- define how one single element should be rendered.
+    );
+}
+```
+The code above will produce the following results:
+`true, false, false` becomes
+```
+Header
+<green>true</green>, <red>false</red>, <red>false</red>
+Footer
+```
+
+## How to Set the Separator
+
+The separator is the component that is being inserted between every two list elements.
+It can easily be defined in the list tag.
+`<elements>` will render with `, ` as separator, but
+`<elements:'\n<gray>- </gray>'>` will start a new line for each new entry and insert the suffix `- ` in gray.
+
+**Important**
+Keep in mind that the separator is not a prefix or suffix for elements, so  `\n- ` as separator to get a list will not insert a `- ` before the very first list element. To do so, you would add it to the actual element format, like so:
+```properties
+demo.list.header="<elements:'\n'>"
+demo.list.element="<gray>- </gray><element>"
+```
+
+## Paginate a List
+
+Lists that are made with the `insertList` method are always paginated. This means, that a specified page and page-size are being rendered. If you don't pass these values as parameter, it will make the first page as big as the whole list.
+**Important**
+Pagination is an important feature to limit the size of the component. If you render a list with thousands of elements in one message, you might create components that are even too large to send as packet and the player will be kicked instead of receiving any message.
+
+Here is the example from above with a pagination
+```Java
+// Create a message that includes header and footer
+Message ELEMENT_LIST = translations.messageBuilder("demo.list.header")
+        .withDefault("--- Header ---\n<elements>\n--- <page>/<pages> ---").build();
+// Create a message that represents one single element of the list
+Message ELEMENT_LIST_ENTRY = translations.messageBuilder("demo.list.entry")
+        .withDefault("<element:'<green>true</green>':'<red>false</red>'/>").build();
+
+ComponentLike sendStateList(List<Boolean> elements) {
+    return ELEMENT_LIST.insertList(
+            "elements", // <- they key that should be replaced with the list of elements. We used it in ELEMENT_LIST,
+            elements, // <- pass the actual list,
+            ListSection.paged(1, 3), // <- show page 0 and put 3 elements on each page
+            element -> ELEMENT_LIST_ENTRY.insertBool("element", element) // <- define how one single element should be rendered.
+    );
+}
+```
+The code above will produce the following results:
+`true, false, false, true, true` becomes
+```
+--- Header ---
+<green>true</green>, <green>true</green>
+--- 2/2 ---
+```
+
+
+
