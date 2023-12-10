@@ -53,6 +53,7 @@ You would do this by implementing a custom TagResolver instance instead of using
 
 The Message interface brings a series of shortcuts for the insertion of placeholders:
 ```Java
+interface Message {
         Message insertString(String key, String value);
 	Message insertStringLazy(String key, Supplier<String> value);
 	Message insertComponent(String key, ComponentLike value);
@@ -64,6 +65,7 @@ The Message interface brings a series of shortcuts for the insertion of placehol
 	Message insertBool(String key, Boolean value);
 	Message insertTag(String key, Tag tag);
 	<E> Message insertList(String key, List<E> elements, Function<E, Message> renderer, ListSection section);
+}
 ```
 Methods that accept a Supplier instead of the actual type are lazy formatters, that only call the Supplier method if the Tag is actually being used.
 This especially makes sense if the placeholder would specifically require a database request. Why make a request if the Tag is not being rendered at all.
