@@ -49,6 +49,25 @@ MSG.formatted(
 Have a more detailed look at TagResolvers and the way tags are being rendered if you want to boost performance of your application. For example, if you want to add a specific element as placeholder that takes quite long to prepare or render, you would only want to render it if the placeholder is really used by administrators.
 You would do this by implementing a custom TagResolver instance instead of using the Placeholder class.
 
+## Message Methods
+
+The Message interface brings a series of shortcuts for the insertion of placeholders:
+```Java
+        Message insertString(String key, String value);
+	Message insertStringLazy(String key, Supplier<String> value);
+	Message insertComponent(String key, ComponentLike value);
+	Message insertComponentLazy(String key, Supplier<ComponentLike> value);
+	Message insertNumber(String key, Number value);
+	Message insertNumberLazy(String key, Supplier<Number> value);
+	Message insertNumberChoice(String key, Number number);
+	Message insertTemporal(String key, Temporal value);
+	Message insertBool(String key, Boolean value);
+	Message insertTag(String key, Tag tag);
+	<E> Message insertList(String key, List<E> elements, Function<E, Message> renderer, ListSection section);
+```
+Methods that accept a Supplier instead of the actual type are lazy formatters, that only call the Supplier method if the Tag is actually being used.
+This especially makes sense if the placeholder would specifically require a database request. Why make a request if the Tag is not being rendered at all.
+
 ## Introduced Default Resolvers
 
 ### `<msg:[namespace]:[key]/>`
