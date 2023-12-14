@@ -24,3 +24,28 @@ text="<gray>"
 url="<click:...><blue><ul>{slot}</ul></blue></click>"
 ```
 Which can be easily changed for ALL messages from all plugins in all locales - in one single line.
+
+## Prefixes
+
+Now what happened to the prefix in our example?
+```properties
+prefix="<prefix>MyPlugin</prefix>"
+```
+
+Let me clarify things. The line is supposed to solve the issue of ever changing prefix styles.
+Meaning, the prefix formatting is declared in the global_styles.properties, the prefix name is defined in the locale properties files.
+
+`/plugins/lang/global_styles.properties`
+```properties
+prefix="<gray>[<primary>{slot}</primary>]</gray> "
+```
+It contains a space in the end and falls back to primary color if none set. It frames each prefix with gray square brackets.
+
+`/plugins/MyPlugin/lang/en.properties`
+```properties
+prefix="<prefix><primary>MyPlugin</primary></prefix>"
+```
+It uses the above declared style and only inserts the plugin name and leaves it to the styles how it will look. But it might be important for you to use your own plugins color, right? So we also insert another <prefix> tag, that will now use the local primary color from `/plugins/MyPlugin/lang/styles.properties`. Make sure you define it :P
+
+And the final result might be
+![grafik](https://github.com/CubBossa/Translations/assets/66269026/02b2fca8-de7b-4815-ac47-01467d8efa1f)
