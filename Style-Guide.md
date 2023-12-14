@@ -16,4 +16,11 @@ Now lets look at the very same example but with the use of general styles.
 prefix="<prefix>MyPlugin</prefix>"
 update_available="<msg:prefix/><text>New update available at <url>https://www.spigotmc.org/resources/translations-framework.113792/</url></text>"
 ```
-Now as you can see, we only declare what is what. "This is text" and "This the url"
+Now as you can see, we only declare actual text and not how its supposed to be styled.
+The style comes from the style files, which might look like so:
+```properties
+prefix="<gray>[<c_primary>{slot}</c_primary>]</gray> "
+text="<gray>"
+url="<click:...><blue><ul>{slot}</ul></blue></click>"
+```
+Which can be easily changed for ALL messages from all plugins in all locales from one single line.
