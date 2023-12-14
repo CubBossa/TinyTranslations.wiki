@@ -23,4 +23,4 @@ prefix="<gray>[<c_primary>{slot}</c_primary>]</gray> "
 text="<gray>"
 url="<click:...><blue><ul>{slot}</ul></blue></click>"
 ```
-Which can be easily changed for ALL messages from all plugins in all locales from one single line.
+Which can be easily changed for ALL messages from all plugins in all locales - in one single line.
