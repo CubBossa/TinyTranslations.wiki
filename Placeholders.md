@@ -103,6 +103,15 @@ Makes the content lower case.
 ### `<upper>{slot}</upper>`
 Makes the content upper case.
 
+### `<lighter>{slot}</lighter>`
+Makes the content brighter, where explicit colors are being used.
+
+`<brighter><red>Hello</red></brighter>` is a brighter shade of red, while<br>
+`<red><brighter>Hello</red></brighter>` is not, since `<red>` is not part of the tag content.
+
+### `<darker>{slot}</darker>`
+Makes the content darker, see `<lighter>`.
+
 ### `<reverse>{slot}</reverse>`
 Mirrors the slot char by char.
 `<reverse>Hello wor<red>ld!</red></reverse>` becomes the parsed version of `<red>!dl</red>row olleH`
