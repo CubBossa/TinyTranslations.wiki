@@ -1,5 +1,6 @@
-Messages might contain embedded values, like integers in `Page 1/2`.
-These values are represented by placeholders.
+Placeholders represent values: `{page}`, `{msg:...}`, `{permission}`, but also `<page/>`, `<msg:.../>` or `<permission/>`. For better readability, prefer the `{}` syntax.
+
+Tags style content: `<red>...</red>`, `<reverse>...</reverse>`, ...
 
 ## Administrator Usage
 Administrators use placeholders as explained by the using plugin
