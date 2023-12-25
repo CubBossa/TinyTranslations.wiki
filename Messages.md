@@ -47,18 +47,18 @@ You can reference all global translations or any child or nestmate translation (
 public static final Message PREFIX = new MessageBuilder("prefix")
         .withDefault("<rainbow>Prefix</rainbow> ").build();
 public static final Message NO_PERM = new MessageBuilder("error.no_perm")
-        .withDefault("<msg:MyPlugin:prefix>").build();
+        .withDefault("{msg:MyPlugin:prefix}...").build();
 ```
 
 In most cases, the namespace is pretty redundant. You can therefor skip it and simply write the message key.
 ```Java
 public static final Message NO_PERM = new MessageBuilder("error.no_perm")
-        .withDefault("<msg:prefix>").build();
+        .withDefault("{msg:prefix}...").build();
 ```
 
 This can cause collisions with parenting Translations, if for example both global and your plugin have a message with key `prefix`.
 In this case, the more specified Translations instance will provide the translation (further down the Translations tree).
 If both your plugin and global define a Message `prefix`, the `prefix` Message of your plugin will be used.
-Again, to explicitly use the message of global, use `<msg:global:prefix>`.
+Again, to explicitly use the message of global, use `{msg:global:prefix}`.
 
 
