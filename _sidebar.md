@@ -2,7 +2,7 @@
 - [Setup](https://github.com/CubBossa/Translations#maven)
 - Messages
   - [Overview](https://github.com/CubBossa/Translations/wiki/Messages)
-  - [Using Placeholders](https://github.com/CubBossa/Translations/wiki/Placeholders)
+  - [Using Tags and Placeholders](https://github.com/CubBossa/Translations/wiki/Placeholders)
   - [Render Lists](https://github.com/CubBossa/Translations/wiki/Render-Lists)
   - [Send or Use Messages](https://github.com/CubBossa/Translations/wiki/Send-or-Use-Messages)
   - [Alternative Chat Formats](https://github.com/CubBossa/Translations/wiki/Legacy-Format-Support)
