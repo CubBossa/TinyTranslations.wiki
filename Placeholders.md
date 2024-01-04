@@ -16,6 +16,30 @@ msg={balance:%.2f} #  --> 1.23 or 0.00
 
 For more information see https://docs.oracle.com/javase/tutorial/java/data/numberformat.html
 
+### Choices
+
+You might at some point want to render a plural depending on the variable content, like 'if 0 or multiple minutes remaining, render "Minutes", if 1 minute remains render "Minute"'.
+
+In MiniMessage, this would be done with a choice placeholder, like so:
+
+`<minutes_remaining/> <minutes_remaining_choice:'Minute':'Minutes'/>`
+
+This is a rather confusing approach because we must register a choice placeholder for every other placeholder we register.
+
+TinyTranslations and the NanoMessage syntax solves this with a choice placeholder
+
+`{minutes_remaining} {minutes_remaining ? 'Minute' : 'Minutes'}`
+
+We simply use the actual placeholder before the choice symbol `?` (all attributes are valid) and append options after the choice symbol.
+If we add more than two options, the first option represents 0 occurances. The last one will always resemble all not explicitly defined occurances.
+
+`{a:b:c ? '1' : '0 or many'}`<br>
+`{a:b:c ? '0' : '1' : 'many'}`<br>
+`{a:b:c ? '0' : '1' : '2' : 'many'}`<br>
+and so on
+
+Internally when converting to basic MiniMessage, the choice placeholder becomes `<choice:'<a:b:c/>':'1':'0 or many'/>`
+
 ## Plugin Developer Usage
 
 To apply placeholders to your Message instance, look at the following code:
