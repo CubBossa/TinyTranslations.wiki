@@ -3,17 +3,17 @@ Styles are a way of separating the look and feel of your plugin from the transla
 Each Translations instance owns a style dictionary, which is basically a set of new tags to use.
 Example styles file:
 ```properties
-c-negative="<red>"
-c-positive="<green>"
-list-el="<gray>- </gray><white>{slot}</white>\n"
-cmd="<white><i><hover:show_text:Click to run><click:run_cmd:{slot}>{slot}</click></hover></i></white>"
+negative="<red>"
+positive="<green>"
+list_element="<gray>- </gray><white>{slot}</white>\n"
+cmd_syntax="<white><i><hover:show_text:Click to run><click:run_cmd:{slot}>{slot}</click></hover></i></white>"
 ```
 The given styles storage provides three different styles that can be used within all messages of the Translations.
 ```properties
-errors.no_perm="<c-negative>You don't have permission!</c-negative>"
+errors.no_perm="<negative>You don't have permission!</negative>"
 # Here we create a list of commands without declaring at all what it will look like. We just claim that /creative is a command and a list element
 # It will read the styles from the dictionary and give it the according look
-cmd_help.list="<list-el><cmd>/creative</cmd></list-el><list-el><cmd>/survival</cmd></list-el>"
+cmd_help.list="<list_element><cmd_syntax>/creative</cmd_syntax></list_element><list_element><cmd_syntax>/survival</cmd_syntax></list_element>"
 ```
 
 ## Syntax
