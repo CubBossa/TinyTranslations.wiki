@@ -29,6 +29,8 @@ This is a rather confusing approach because we must register a choice placeholde
 TinyTranslations and the NanoMessage syntax solves this with a choice placeholder
 
 `{minutes_remaining} {minutes_remaining ? 'Minute' : 'Minutes'}`
+or
+`{minutes_remaining} Minute{minutes_remaining ? '' : 's'}`
 
 We simply use the actual placeholder before the choice symbol `?` (all attributes are valid) and append options after the choice symbol.
 If we add more than two options, the first option represents 0 occurances. The last one will always resemble all not explicitly defined occurances.
@@ -81,11 +83,11 @@ The Message interface brings a series of shortcuts for the insertion of placehol
 ```Java
 interface Message {
         Message insertString(String key, String value);
-	Message insertStringLazy(String key, Supplier<String> value);
+	Message insertString(String key, Supplier<String> value);
 	Message insertComponent(String key, ComponentLike value);
 	Message insertComponentLazy(String key, Supplier<ComponentLike> value);
 	Message insertNumber(String key, Number value);
-	Message insertNumberLazy(String key, Supplier<Number> value);
+	Message insertNumber(String key, Supplier<Number> value);
 	Message insertNumberChoice(String key, Number number);
 	Message insertTemporal(String key, Temporal value);
 	Message insertBool(String key, Boolean value);
