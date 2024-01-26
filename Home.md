@@ -13,19 +13,19 @@ Each application can either fork from the global instance or another translation
     
     /lang
       global_styles.properties # <--- global styling rules
-      en-US.yml # <--- global messages (like the server name)
+      en-US.properties # <--- global messages (like the server name)
     
     /YourPlugin
       /lang
         styles.properties # <--- application only styles
-        en-US.yml # <--- application only messages
+        en-US.properties # <--- application only messages
 ```
 
 ```properties
 # A collection of styles that can be used in all successing Translations instances
-text_light="<text><brighter>{slot}</brighter></text>"
+text_light="<brighter><text>{slot}</text></brighter>"
 text="<gray>{slot}</gray>"
-text_dark="<text><darker>{slot}</darker></text>"
+text_dark="<darker><text>{slot}</text></darker>"
 ```
 
 The framework turns each entry of the according locale files into Message objects. A Message implements the [ComponentLike](https://jd.advntr.dev/api/4.5.1/net/kyori/adventure/text/ComponentLike.html) class and can therefore be used as simple Component. To resolve a message into a Component, it MUST be registered at a Translation instance, which is responsible for resolving all tags and placeholders.
