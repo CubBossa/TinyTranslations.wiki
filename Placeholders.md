@@ -1,4 +1,4 @@
-Messages might contain embedded values, like integers in Page 1/2. These values are represented by placeholders.
+Messages might contain embedded values, like integers in `"Page 1/2"`. These values are represented by placeholders.
 
 ## Administrator Usage
 
@@ -8,7 +8,7 @@ Administrators use placeholders wherever they need them. Placeholders, like tags
 Page {page}/{pages:some:attributes}
 ```
 
-Would be one example of how to use them. Placeholders might be number values that can be formatted. This must be specified by the plugin developers. Examples:
+would be one example of how to use them. Placeholders might be number values that can be formatted. This must be specified by the plugin developers. Examples:
 
 ```Properties
 msg={balance:%.2f} #  --> 1.23 or 0.00
@@ -47,60 +47,87 @@ Internally when converting to basic MiniMessage, the choice placeholder becomes 
 To apply placeholders to your Message instance, look at the following code:
 
 ```Java
-public static final Message MSG = new MessageBuilder("page").withDefault("Page <page>/<pages>").build();
+public static final Message MY_MESSAGE = new MessageBuilder("page").withDefault("Page <page>/<pages>").build();
 
 // and wherever you need it:
-sendMessage(MSG.formatted(
-    Formatter.number("page", page),
-    Formatter.number("pages", pages)
-));
-```
-
-Messages are formatted with placeholders by calling the #formatted(TagResolver...resolvers) method. The method does not modify the original Message instance but creates a formatted Message instance instead. TagResolvers are the way to resolve Tags within a MiniMessage text, for more information, take a look at the [Adventure wiki](https://docs.advntr.dev/minimessage/dynamic-replacements.html).
-
-More examples:
-
-```Java
-MSG.formatted(
-    // Replace placeholder with formatted component 
-    Placeholder.component("display_name", player.getDisplayname),
-    // Just render String 
-    Placeholder.parsed("target", target.getName()),
-    // Render number formatted or as currency
-    Formatter.number("balance", playerBalance),
-    // Render <friends:Friend:Friends> depending on the amount of friends.
-    Formatter.choice("friends", playerFriends.size())
-    // Render date <date:'yyyy-MM-dd HH:mm:ss'> as 2021-12-09 11:20:10
-    Formatter.date("first_login", player.getFirstJoin())
+sendMessage(Messages.MY_MESSAGE
+        .insertNumber("page", page)
+	.insertBool("last_page", page == pages)
+	.insertObject("player", player)
+	.insertObject("desc", plugin.getDescription())
+	.insertString("lazy", StringUtil::generateLoremIpsum)
 );
 ```
 
-Have a more detailed look at TagResolvers and the way tags are being rendered if you want to boost performance of your application. For example, if you want to add a specific element as placeholder that takes quite long to prepare or render, you would only want to render it if the placeholder is really used by administrators. You would do this by implementing a custom TagResolver instance instead of using the Placeholder class.
-Message Methods
+Messages are formatted with placeholders by calling the `#formatted(TagResolver...resolvers)` method. The method does not modify the original Message instance but creates a copy (the contract is pure, like with any Adventure Component). To reduce verbosity, there are the insert methods that all create TagResolvers and then call the `#formatted` method on the Message.
 
-The Message interface brings a series of shortcuts for the insertion of placeholders:
+TagResolvers are the way to resolve Tags within a MiniMessage text, for more information, take a look at the [Adventure wiki](https://docs.advntr.dev/minimessage/dynamic-replacements.html).
+
+### Insert Primitives
+
+There is a series of primitives that can be inserted and you should use the according methods when inserting types. Don't convert your integers to strings and insert them as string. use `insertNumber("my_int", myInt)` instead. This allows users to use number formatting, which is not the developers choice to make.
+
+Primitives that can be inserted are:
+- Strings with `insertString`
+- ComponentLikes with `insertComponent`
+- int, float, double, short, long and corresponding Object wrappers with `insertNumber`
+- booleans with `insertBool`
+- Temporals (with some restrictions) with `insertTemporal`
+- Lists with `insertList`
+
+If you would like the list to include more methods suggest them in an issue or contribute via pull request :)
+
+### Insert Objects
+
+You might want to render objects that are not part of the above primitive list. The whole concept of this framework is to create a standardization for how chat messages are being created. Therefore I recommend using the following concepts.
+
+I will explain the situation with the Player object first, because it is a pretty common situation. You can simply insert a player name via `insertObject(player)`, which is your best option. There is a default way of how the server renders players, and again, administrators can configure it.
+
+By default, display names are being rendered with a hover text that shows the players UUID.
+This is configured with the global 'format.player' message. If you use `insertString(player.getDisplayName())` (respectively Component on paper) instead, you enforce a chat design that administrators can not configure.
+
+Most typical bukkit classes are renderable, like ItemStack, Player, PluginDescription, Material and so on.
+Most primitive classes like Material directly become their according translatable component (`Material.Diamond -> <tr:item.minecraft.diamond>`)
+
+If you want to render a custom object, you first have to declare a way of how the object becomes a component.
+You do so by defining a set of productions, like shown below for the player class.
 
 ```Java
-interface Message {
-        Message insertString(String key, String value);
-	Message insertString(String key, Supplier<String> value);
-	Message insertComponent(String key, ComponentLike value);
-	Message insertComponentLazy(String key, Supplier<ComponentLike> value);
-	Message insertNumber(String key, Number value);
-	Message insertNumber(String key, Supplier<Number> value);
-	Message insertNumberChoice(String key, Number number);
-	Message insertTemporal(String key, Temporal value);
-	Message insertBool(String key, Boolean value);
-	Message insertTag(String key, Tag tag);
-	<E> Message insertList(String key, List<E> elements, Function<E, Message> renderer, ListSection section);
-}
+        ObjectTagResolverMap map;
+        map.put(
+                // What class should be rendered
+                Player.class,
+                // Which attributes are valid
+                Map.of(
+                        "name", Player::getName, // {player:name}
+                        "uuid", Entity::getUniqueId, // {player:uuid}
+                        "type", Entity::getType,
+                        "display", Player::getDisplayName,
+                        "location", Player::getLocation // {player:location} will return location, which then triggers its own resolver on the remaining attributes
+                ),
+                // What to do with {player} and no attributes.
+                p -> BukkitGlobalMessages.FORMAT_PLAYER.insertObject("player", p)
+        );
 ```
 
-Methods that accept a Supplier instead of the actual type are lazy formatters, that only call the Supplier method if the Tag is actually being used. This especially makes sense if the placeholder would specifically require a database request. Why make a request if the Tag is not being rendered at all.
+As of v4.4.0, register types in `TinyTranslations.NM.getObjectTypeResolverMap()`. This will change in future versions.
+
+### Lazy Placeholders
+
+Have a more detailed look at TagResolvers and the way tags are being rendered if you want to boost performance of your application. For example, if you want to add a specific element as placeholder that takes quite long to prepare or render, you would only want to render it if the placeholder is really used by administrators.
+
+Methods that accept a Supplier instead of the actual type are lazy formatters, that only call the Supplier method if the Tag is actually being used.
+
+```Java
+player.sendMessage(Messages.MY_MESSAGE.insertString("a_placeholder_admins_would_probably_not_use_anyways", () -> {
+        // with a lot of things going on here to produce the string.
+        return ...;
+}));
+```
 
 
 
-## NanoMessage Resolvers
+## NanoMessage Default Resolvers
 
 NanoMessage - the message format of TinyTranslations that extends the default MiniMessage - introduces some default tags and placeholders, which are listed below.
 
