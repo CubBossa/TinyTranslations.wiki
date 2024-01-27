@@ -99,11 +99,11 @@ You do so by defining a set of productions, like shown below for the player clas
                 Player.class,
                 // Which attributes are valid
                 Map.of(
-                        "name", Player::getName, // {player:name}
-                        "uuid", Entity::getUniqueId, // {player:uuid}
-                        "type", Entity::getType,
-                        "display", Player::getDisplayName,
-                        "location", Player::getLocation // {player:location} will return location, which then triggers its own resolver on the remaining attributes
+                        "name", Player::getName, // {player:name} -> string
+                        "uuid", Entity::getUniqueId, // {player:uuid} -> string
+                        "type", Entity::getType, // {player:type} -> <tr:entity.minecraft.player> or whatever the exact key is.
+                        "display", Player::getDisplayName, // {player:display} -> string/component
+                        "location", Player::getLocation // {player:location} -> location, triggers its own resolver on the remaining attributes
                 ),
                 // What to do with {player} and no attributes.
                 p -> BukkitGlobalMessages.FORMAT_PLAYER.insertObject("player", p)
