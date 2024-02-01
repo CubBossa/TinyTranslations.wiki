@@ -6,28 +6,31 @@ The first half of the page will address pre existing lists, while the second hal
 Often, you simply want to render a list of elements (Strings, bools, ints, ..) in a clean way.
 To do so with the Translations Framework, use the following code (example with a boolean list)
 ```Java
-// Create a message that includes header and footer
-Message ELEMENT_LIST = translations.messageBuilder("demo.list.header")
-        .withDefault("Header\n<elements>\nFooter").build();
-
-// Create a message that represents one single element of the list
-Message ELEMENT_LIST_ENTRY = translations.messageBuilder("demo.list.entry")
-        .withDefault("<element:'<green>true</green>':'<red>false</red>'/>").build();
-
-ComponentLike sendStateList(List<Boolean> elements) {
-    return ELEMENT_LIST.insertList(
-            "elements", // <- they key that should be replaced with the list of elements. We used it in ELEMENT_LIST,
-            elements, // <- pass the actual list
-            element -> ELEMENT_LIST_ENTRY.insertBool("element", element) // <- define how one single element should be rendered.
-    );
-}
+Message SOME_LIST = translations.messageBuilder("some.list")
+        .withDefault("Header\n<my_list:'\n'> {index}.) {el}</my_list>\nFooter").build();
+sendMessage(player, SOME_LIST.insertList("my_list", List.of(true, false, true, false)));
 ```
-The code above will produce the following results:
-`true, false, false` becomes
+Which renders as
 ```
 Header
-<green>true</green>, <red>false</red>, <red>false</red>
+ 1.) true
+ 2.) false
+ 3.) true
+ 4.) false
 Footer
+```
+
+So in explanation: the NanoMessage segment between open and close tag define how one single element gets rendered.
+
+`{el}` is the actual value, `{index}` the position of the element in the list.
+
+Complex objects (not string, number or boolean) render via object resolving, see the section about placeholders.
+
+Quick example - el is of type Player and `{el:name}` is the player name.
+```Java
+Message SOME_LIST = translations.messageBuilder("some.list")
+        .withDefault("Header\n<my_list:'\n'> {index}.) {el:name}</my_list>\nFooter").build();
+sendMessage(player, SOME_LIST.insertList("my_list", Bukkit.getOnlinePlayers()));
 ```
 
 ## How to Set the Separator
@@ -53,25 +56,12 @@ Pagination is an important feature to limit the size of the component. If you re
 
 Here is the example from above with a pagination
 ```Java
-// Create a message that includes header and footer
 Message ELEMENT_LIST = translations.messageBuilder("demo.list.header")
-        .withDefault("--- Header ---\n<elements>\n--- <page>/<pages> ---").build();
+        .withDefault("--- Header ---\n<my_list>{el ? '<red>true' : '<false>false' }</my_list>\n--- <page>/<pages> ---").build();
 
-// Create a message that represents one single element of the list
-Message ELEMENT_LIST_ENTRY = translations.messageBuilder("demo.list.entry")
-        .withDefault("<element:'<green>true</green>':'<red>false</red>'/>").build();
-
-ComponentLike sendStateList(List<Boolean> elements) {
-    return ELEMENT_LIST.insertList(
-            "elements", // <- they key that should be replaced with the list of elements. We used it in ELEMENT_LIST,
-            elements, // <- pass the actual list,
-            ListSection.paged(1, 3), // <- show page 0 and put 3 elements on each page
-            element -> ELEMENT_LIST_ENTRY.insertBool("element", element) // <- define how one single element should be rendered.
-    );
-}
+sendMessage(player, ELEMENT_LIST.insertList("my_list", List.of(true, false, false, true), ListSegment.paged(0, 2)));
 ```
-The code above will produce the following results:
-`true, false, false, true, true` becomes
+The code above will produce
 ```
 --- Header ---
 <green>true</green>, <green>true</green>
